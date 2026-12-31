@@ -2,46 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#216b45">
 <title>Grocery Hub</title>
 <style>
-* { box-sizing: border-box; }
-body {
-margin: 0;
-font-family: Arial, sans-serif;
-background: #f4f6f4;
-color: #20352b;
-}
-header {
-background: #216b45;
-color: white;
-padding: 25px;
-}
-main {
-max-width: 1000px;
-margin: auto;
-padding: 20px;
-}
-.budget {
-background: white;
-padding: 24px;
-border-radius: 16px;
-margin-bottom: 20px;
-}
-.grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 14px;
-}
-.card {
-background: white;
-padding: 20px;
-border-radius: 16px;
-border: 1px solid #e0e5e0;
-}
-h1, h2, h3 { margin-top: 0; }
-p { color: #68776e; }
-header p { color: #dceee2; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#20352b}
+header{background:#216b45;color:white;padding:25px}
+header h1{margin:0}
+header p{margin-bottom:0;color:#dceee2}
+main{max-width:1000px;margin:auto;padding:18px 18px 100px}
+.card{background:white;border:1px solid #e0e5e0;border-radius:16px;padding:20px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{cursor:pointer;text-align:left;background:white;color:#20352b;border:1px solid #dce5df;padding:20px;border-radius:15px;font-size:16px}
+.tile:hover{background:#e5f1e9}
+h2,h3{margin-top:0}
+p,small{color:#68776e}
+button{cursor:pointer;background:#216b45;color:white;border:0;border-radius:9px;padding:12px;font-size:14px}
+button.secondary{background:#e5eee8;color:#216b45}
+button.delete{background:#fbe8e8;color:#a52b2b}
+input,select{width:100%;padding:12px;border:1px solid #ccd7cf;border-radius:9px;font-size:16px;margin:6px 0 12px;background:white}
+label{font-weight:bold;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0ed}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.row input[type=checkbox]{width:20px;margin:0;height:20px}
+.done{text-decoration:line-through;opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;border-top:1px solid #ddd;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:white;color:#216b45;flex:1;max-width:150px;font-size:12px;padding:8px 2px}
+.page{display:none}
+.active{display:block}
+.amount{font-size:32px;font-weight:bold;margin:10px 0}
+.bar{background:#e0e8e2;height:12px;border-radius:10px;overflow:hidden}
+.fill{background:#36965c;height:100%}
+.notice{background:#fff5df;padding:12px;border-radius:10px;font-size:13px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -52,55 +46,449 @@ header p { color: #dceee2; }
 </header>
 
 <main>
-<div class="budget">
-<h2>Monthly Grocery Budget</h2>
-<h1>$0.00</h1>
-<p>Welcome to your grocery dashboard.</p>
-</div>
 
+<section id="home" class="page active">
+<div class="card">
+<h3>Monthly Grocery Budget</h3>
+<div class="amount" id="homeRemaining">$0.00</div>
+<p>Remaining this month</p>
+<div class="bar"><div class="fill" id="budgetBar"></div></div>
+<p id="homeSpent"></p>
+</div>
+<div class="card">
+<h3>Current Grocery List</h3>
+<div class="amount" id="homeCart">$0.00</div>
+<p id="homeCount"></p>
+<button onclick="show('grocery')">View grocery list</button>
+</div>
 <div class="grid">
-<div class="card">
-<h3>🍽️ Meal Planner</h3>
-<p>Plan meals around your budget.</p>
+<button class="tile" onclick="show('planner')">🍽️ Meal Planner</button>
+<button class="tile" onclick="show('grocery')">🛒 Grocery List</button>
+<button class="tile" onclick="show('products')">🏪 Meijer Products</button>
+<button class="tile" onclick="show('budget')">💰 Budget Tracker</button>
+<button class="tile" onclick="show('pantry')">🥫 Pantry</button>
+<button class="tile" onclick="show('recipes')">📖 Recipes</button>
+<button class="tile" onclick="show('deals')">🏷️ Sales & Coupons</button>
+<button class="tile" onclick="show('receipts')">🧾 Receipts</button>
+<button class="tile" onclick="show('household')">👥 Household</button>
+<button class="tile" onclick="show('settings')">⚙️ Settings</button>
 </div>
+</section>
+
+<section id="grocery" class="page">
 <div class="card">
-<h3>🛒 Grocery List</h3>
-<p>Manage your shopping list.</p>
-</div>
-<div class="card">
-<h3>🏪 Meijer Products</h3>
-<p>Browse your saved groceries.</p>
-</div>
-<div class="card">
-<h3>💰 Budget Tracker</h3>
-<p>Track your grocery spending.</p>
-</div>
-<div class="card">
-<h3>🥫 Pantry</h3>
-<p>Manage ingredients you own.</p>
-</div>
-<div class="card">
-<h3>📖 Recipes</h3>
-<p>Discover and save meals.</p>
-</div>
-<div class="card">
-<h3>🏷️ Sales & Coupons</h3>
-<p>Find ways to save money.</p>
+<h2>Grocery List</h2>
+<label>Product name</label>
+<input id="itemName" placeholder="Example: Whole milk">
+<label>Price per package ($)</label>
+<input id="itemPrice" type="number" min="0" step=".01" placeholder="2.99">
+<label>Quantity</label>
+<input id="itemQty" type="number" min="1" value="1">
+<button onclick="addItem()">Add to list</button>
 </div>
 <div class="card">
-<h3>🧾 Receipts</h3>
-<p>Track previous purchases.</p>
+<h3>Shopping List</h3>
+<div id="groceryItems"></div>
+<div class="amount" id="cartTotal">$0.00</div>
+<p>Estimated checkout total</p>
+<button onclick="checkout()">Record purchase</button>
+</div>
+</section>
+
+<section id="planner" class="page">
+<div class="card">
+<h2>Smart Meal Planner</h2>
+<label>Number of people</label>
+<input id="people" type="number" min="1" max="12" value="2">
+<label>Number of days</label>
+<input id="days" type="number" min="1" max="14" value="7">
+<label>Grocery budget ($)</label>
+<input id="mealBudget" type="number" min="1" value="90">
+<label>Meal type</label>
+<select><option>Dinner</option></select>
+<div class="notice">Uses estimated package prices from your saved product catalog, not live Meijer prices.</div>
+<button onclick="generatePlan()">Generate meal plan</button>
+</div>
+<div class="card" id="planResult"></div>
+</section>
+
+<section id="products" class="page">
+<div class="card">
+<h2>Meijer Products</h2>
+<p>Saved product prices. Edit these to match your local store.</p>
+<input id="productSearch" placeholder="Search products..." oninput="renderProducts()">
+<div id="productList"></div>
 </div>
 <div class="card">
-<h3>👥 Household</h3>
-<p>Manage shared accounts.</p>
+<h3>Add product</h3>
+<input id="productName" placeholder="Product and package size">
+<input id="productPrice" type="number" min="0" step=".01" placeholder="Package price">
+<button onclick="addProduct()">Save product</button>
+</div>
+</section>
+
+<section id="budget" class="page">
+<div class="card">
+<h2>Budget Tracker</h2>
+<label>Monthly grocery budget ($)</label>
+<input id="monthlyBudget" type="number" min="0">
+<button onclick="saveBudget()">Save budget</button>
 </div>
 <div class="card">
-<h3>⚙️ Settings</h3>
-<p>Customize your experience.</p>
+<h3>This Month</h3>
+<p id="budgetSummary"></p>
+<div class="amount" id="budgetRemaining"></div>
+<p>Remaining budget</p>
 </div>
+</section>
+
+<section id="pantry" class="page">
+<div class="card">
+<h2>Pantry Inventory</h2>
+<input id="pantryName" placeholder="Ingredient you already own">
+<button onclick="addPantry()">Add ingredient</button>
+<div id="pantryItems"></div>
 </div>
+</section>
+
+<section id="recipes" class="page">
+<div class="card">
+<h2>Recipe Book</h2>
+<div id="recipeList"></div>
+</div>
+</section>
+
+<section id="deals" class="page">
+<div class="card">
+<h2>Sales & Coupons</h2>
+<p>Browse current Meijer offers on their official website.</p>
+<a href="https://www.meijer.com/" target="_blank" rel="noopener">Open Meijer</a>
+<p>Automatic coupon syncing is not connected yet.</p>
+</div>
+</section>
+
+<section id="receipts" class="page">
+<div class="card">
+<h2>Purchase History</h2>
+<label>Actual receipt total ($)</label>
+<input id="receiptAmount" type="number" min="0" step=".01">
+<button onclick="addReceipt()">Save receipt total</button>
+<div id="receiptList"></div>
+</div>
+</section>
+
+<section id="household" class="page">
+<div class="card">
+<h2>Shared Household</h2>
+<p>Shared accounts will be enabled when we connect Firebase.</p>
+<p>For now, information is saved only in this browser.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h2>Settings</h2>
+<p>Grocery Hub Version 1.0</p>
+<p>Preferred store: Meijer</p>
+<p>Storage: Local device</p>
+<button onclick="exportData()">Export backup</button>
+</div>
+</section>
+
 </main>
 
+<nav>
+<button onclick="show('home')">🏠<br>Home</button>
+<button onclick="show('planner')">🍽️<br>Meals</button>
+<button onclick="show('grocery')">🛒<br>List</button>
+<button onclick="show('budget')">💰<br>Budget</button>
+<button onclick="show('pantry')">🥫<br>Pantry</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => '$' + Number(n).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const defaults = [
+['Chicken breast, 1 lb',3.99],
+['Ground beef, 1 lb',5.49],
+['Pasta, 16 oz',1.49],
+['Pasta sauce, 24 oz',2.29],
+['Rice, 16 oz',1.79],
+['Tortillas, 8 ct',2.49],
+['Shredded cheese, 8 oz',2.49],
+['Frozen vegetables, 12 oz',1.49],
+['Potatoes, 5 lb',3.99],
+['Black beans, 15 oz',.99],
+['Alfredo sauce, 15 oz',2.49],
+['Burger buns, 8 ct',2.49],
+['Eggs, 12 ct',3.49],
+['Bread, 1 loaf',1.99]
+].map(([name,price])=>({name,price}));
+
+let state = {
+budget:500,items:[],receipts:[],pantry:[],
+products:defaults,plan:null
+};
+
+try{
+const saved=localStorage.getItem('groceryHubV1');
+if(saved) state={...state,...JSON.parse(saved)};
+}catch(e){console.warn(e)}
+
+const recipes=[
+{name:'Chicken Alfredo',ingredients:{0:.75,2:.5,10:1},instructions:'Cook pasta. Cook diced chicken thoroughly, then stir in Alfredo sauce and pasta.'},
+{name:'Beef tacos',ingredients:{1:.75,5:.5,6:.5,9:1},instructions:'Brown beef, season and serve in warm tortillas with cheese and beans.'},
+{name:'Chicken rice bowls',ingredients:{0:.75,4:.5,7:1},instructions:'Cook rice, vegetables and chicken. Combine and season.'},
+{name:'Spaghetti with meat sauce',ingredients:{1:.75,2:.5,3:1},instructions:'Cook pasta. Brown beef and simmer with pasta sauce.'},
+{name:'Chicken quesadillas',ingredients:{0:.75,5:.5,6:.75},instructions:'Cook chicken. Fill tortillas with chicken and cheese, then toast in a skillet.'},
+{name:'Cheeseburgers and potatoes',ingredients:{1:1,11:.25,6:.25,8:.25},instructions:'Cook burger patties thoroughly. Serve on buns with cheese and roasted potatoes.'},
+{name:'Roasted chicken and vegetables',ingredients:{0:1,8:.25,7:1},instructions:'Roast seasoned chicken, potatoes and vegetables until cooked through.'},
+{name:'Bean and cheese burritos',ingredients:{9:2,5:.5,6:.5,4:.25},instructions:'Heat beans and cook rice. Fill warm tortillas with beans, rice and cheese.'},
+{name:'Egg fried rice',ingredients:{12:.5,4:.5,7:1},instructions:'Cook rice and vegetables. Scramble eggs until fully set and combine.'},
+{name:'Cheesy tomato pasta',ingredients:{2:.75,3:1,6:.5},instructions:'Cook pasta, stir in tomato sauce and top with melted cheese.'}
+];
+
+function save(){
+try{localStorage.setItem('groceryHubV1',JSON.stringify(state))}
+catch(e){alert('Unable to save on this device. Export a backup.')}
+render();
+}
+
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$(id).classList.add('active');
+window.scrollTo(0,0);
+render();
+}
+
+function cart(){
+return state.items.reduce((s,i)=>s+i.price*i.qty,0);
+}
+
+function spent(){
+const now=new Date();
+return state.receipts.filter(r=>{
+const d=new Date(r.date);
+return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+}).reduce((s,r)=>s+r.total,0);
+}
+
+function addItem(){
+const name=$('itemName').value.trim();
+const price=Number($('itemPrice').value);
+const qty=Number($('itemQty').value);
+if(!name||$('itemPrice').value===''||price<0||!Number.isFinite(price)||!Number.isInteger(qty)||qty<1)return alert('Enter a valid name, price and quantity.');
+state.items.push({name,price,qty,done:false});
+$('itemName').value='';
+$('itemPrice').value='';
+$('itemQty').value=1;
+save();
+}
+
+function toggleItem(i){
+state.items[i].done=!state.items[i].done;
+save();
+}
+
+function changeQty(i,delta){
+state.items[i].qty=Math.max(1,state.items[i].qty+delta);
+save();
+}
+
+function removeItem(i){
+state.items.splice(i,1);
+save();
+}
+
+function checkout(){
+if(!state.items.length)return alert('Your list is empty.');
+const purchased=state.items.filter(i=>i.done);
+if(!purchased.length)return alert('Check off the products you purchased first.');
+const estimate=purchased.reduce((s,i)=>s+i.price*i.qty,0);
+const value=prompt('Enter actual receipt total:',estimate.toFixed(2));
+if(value===null)return;
+const total=Number(value);
+if(!value.trim()||!Number.isFinite(total)||total<0)return alert('Invalid total.');
+state.receipts.push({date:new Date().toISOString(),total});
+state.items=state.items.filter(i=>!i.done);
+save();
+}
+
+function saveBudget(){
+const n=Number($('monthlyBudget').value);
+if(!Number.isFinite(n)||n<0)return;
+state.budget=n;
+save();
+}
+
+function addReceipt(){
+const v=$('receiptAmount').value;
+const total=Number(v);
+if(!v||!Number.isFinite(total)||total<0)return alert('Enter a valid total.');
+state.receipts.push({date:new Date().toISOString(),total});
+$('receiptAmount').value='';
+save();
+}
+
+function addPantry(){
+const name=$('pantryName').value.trim();
+if(!name)return;
+state.pantry.push(name);
+$('pantryName').value='';
+save();
+}
+
+function addProduct(){
+const name=$('productName').value.trim();
+const v=$('productPrice').value;
+const price=Number(v);
+if(!name||!v||price<0||!Number.isFinite(price))return alert('Enter a product and price.');
+state.products.push({name,price});
+$('productName').value='';
+$('productPrice').value='';
+save();
+}
+
+function editPrice(i){
+const v=prompt('New package price:',state.products[i].price);
+if(v===null||!v.trim())return;
+const price=Number(v);
+if(!Number.isFinite(price)||price<0)return alert('Invalid price.');
+state.products[i].price=price;
+state.plan=null;
+save();
+}
+
+function productToList(i){
+const p=state.products[i];
+const existing=state.items.find(x=>x.name===p.name&&!x.done&&x.price===p.price);
+if(existing)existing.qty++;
+else state.items.push({...p,qty:1,done:false});
+save();
+alert('Added to grocery list.');
+}
+
+function renderProducts(){
+const q=$('productSearch').value.toLowerCase();
+$('productList').innerHTML=state.products.map((p,i)=>
+p.name.toLowerCase().includes(q)?
+`<div class="row"><div class="grow">${esc(p.name)}<br><small>${money(p.price)}</small></div><button class="secondary" onclick="editPrice(${i})">Edit</button><button onclick="productToList(${i})">+</button></div>`:''
+).join('');
+}
+
+function planCost(amounts){
+return Object.entries(amounts).reduce((s,[i,q])=>s+Math.ceil(q-0.000001)*state.products[i].price,0);
+}
+
+function generatePlan(){
+const people=Number($('people').value);
+const days=Number($('days').value);
+const budget=Number($('mealBudget').value);
+if(!Number.isInteger(people)||people<1||people>12||!Number.isInteger(days)||days<1||days>14||!Number.isFinite(budget)||budget<=0)return alert('Check your meal plan settings.');
+
+let best=null;
+let cheapest=Infinity;
+
+for(let attempt=0;attempt<1500;attempt++){
+let amounts={};
+let meals=[];
+for(let d=0;d<days;d++){
+const available=recipes.filter((r,i)=>i!==meals[meals.length-1]);
+const r=available[Math.floor(Math.random()*available.length)];
+meals.push(recipes.indexOf(r));
+for(const [i,q] of Object.entries(r.ingredients)){
+amounts[i]=(amounts[i]||0)+q*people/2;
+}
+}
+const cost=planCost(amounts);
+cheapest=Math.min(cheapest,cost);
+const variety=new Set(meals).size;
+if(cost<=budget&&(!best||variety>best.variety||(variety===best.variety&&cost<best.cost))){
+best={meals,amounts,cost,variety,people,budget};
+}
+}
+
+state.plan=best;
+save();
+
+if(!best)$('planResult').innerHTML='<h3>No plan found within budget</h3><p>Lowest estimate found: '+money(cheapest)+'. Try increasing the budget or reducing servings.</p>';
+}
+
+function renderPlan(){
+const p=state.plan;
+if(!p){
+$('planResult').innerHTML='<p>Your generated meal plan will appear here.</p>';
+return;
+}
+$('planResult').innerHTML=
+'<h3>Your Dinner Plan</h3>'+
+p.meals.map((i,d)=>`<div class="row"><div class="grow"><small>Day ${d+1}</small><br><strong>${esc(recipes[i].name)}</strong><p>${esc(recipes[i].instructions)}</p></div></div>`).join('')+
+'<h3 style="margin-top:20px">Combined Grocery List</h3>'+
+Object.entries(p.amounts).map(([i,q])=>`<div class="row"><div class="grow">${esc(state.products[i].name)} × ${Math.ceil(q-0.000001)}</div>${money(Math.ceil(q-0.000001)*state.products[i].price)}</div>`).join('')+
+'<div class="amount">'+money(p.cost)+'</div><p>'+money(p.budget-p.cost)+' under budget</p><small>Estimated full packages. Assumes basic oil and seasonings are already available. Pantry is not deducted yet.</small><p><button onclick="addPlan()">Add plan to grocery list</button></p>';
+}
+
+function addPlan(){
+if(!state.plan)return;
+if(!confirm('Add all meal plan ingredients to your existing grocery list?'))return;
+for(const [i,q] of Object.entries(state.plan.amounts)){
+const p=state.products[i];
+state.items.push({...p,qty:Math.ceil(q-0.000001),done:false});
+}
+save();
+show('grocery');
+}
+
+function exportData(){
+const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='grocery-hub-backup.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function render(){
+const total=cart();
+const used=spent();
+const remaining=state.budget-used;
+
+$('homeRemaining').textContent=money(remaining);
+$('homeSpent').textContent=money(used)+' spent of '+money(state.budget);
+$('budgetBar').style.width=Math.min(100,used/Math.max(1,state.budget)*100)+'%';
+$('homeCart').textContent=money(total);
+$('homeCount').textContent=state.items.length+' products on your list';
+$('cartTotal').textContent=money(total);
+$('monthlyBudget').value=state.budget;
+$('budgetRemaining').textContent=money(remaining);
+$('budgetSummary').textContent=money(used)+' spent of '+money(state.budget);
+
+$('groceryItems').innerHTML=state.items.map((i,n)=>
+`<div class="row">
+<input type="checkbox" ${i.done?'checked':''} onchange="toggleItem(${n})">
+<div class="grow ${i.done?'done':''}">${esc(i.name)}<br><small>${money(i.price)} × ${i.qty} = ${money(i.price*i.qty)}</small></div>
+<button class="secondary" onclick="changeQty(${n},-1)">−</button>
+<button class="secondary" onclick="changeQty(${n},1)">+</button>
+<button class="delete" onclick="removeItem(${n})">×</button>
+</div>`).join('')||'<p>No groceries added yet.</p>';
+
+$('pantryItems').innerHTML=state.pantry.map((p,i)=>
+`<div class="row"><div class="grow">${esc(p)}</div><button class="delete" onclick="state.pantry.splice(${i},1);save()">Remove</button></div>`).join('');
+
+$('receiptList').innerHTML=state.receipts.map((r,i)=>
+`<div class="row"><div class="grow">${new Date(r.date).toLocaleDateString()}<br><strong>${money(r.total)}</strong></div><button class="delete" onclick="if(confirm('Delete purchase?')){state.receipts.splice(${i},1);save()}">×</button></div>`).join('')||'<p>No purchases recorded yet.</p>';
+
+$('recipeList').innerHTML=recipes.map(r=>
+`<div class="card"><h3>${esc(r.name)}</h3><small>Base recipe: 2 servings</small><p>${Object.entries(r.ingredients).map(([i,q])=>esc(state.products[i].name)+' — '+q+' package(s)').join('<br>')}</p><p>${esc(r.instructions)}</p></div>`).join('');
+
+renderProducts();
+renderPlan();
+}
+
+render();
+</script>
 </body>
 </html>
