@@ -1,0 +1,39 @@
+{
+"store": "Meijer - Goshen, Indiana",
+"lastUpdated": "2027-01-01",
+"refreshIntervalDays": 30,
+"storeVerified": false,
+"currency": "USD",
+"products": {
+"chicken": {
+"packageSize": 79.04,
+"price": 12.79,
+"source": "Meijer website"
+},
+"beef": {
+"packageSize": 16,
+"price": 6.79,
+"source": "Meijer website"
+},
+"cheese": {
+"packageSize": 8,
+"price": 2.19,
+"source": "Meijer website"
+},
+"eggs": {
+"packageSize": 12,
+"price": 2.39,
+"source": "Meijer website"
+},
+"milk": {
+"packageSize": 64,
+"price": 2.49,
+"source": "Meijer website"
+},
+"pasta": {
+"packageSize": 16,
+"price": 1.29,
+"source": "Meijer regular price"
+}
+}
+}
