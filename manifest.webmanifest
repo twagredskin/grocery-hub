@@ -1,0 +1,19 @@
+{
+  "id": "/grocery-hub/",
+  "name": "Grocery Hub — Smart Meal Planner",
+  "short_name": "Grocery Hub",
+  "description": "Plan meals, compare estimated grocery costs, organize shopping and pantry.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#216b45",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
