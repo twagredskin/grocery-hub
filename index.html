@@ -209,6 +209,7 @@ nav button{background:white;color:#216b45;flex:1;max-width:150px;font-size:12px;
 <button onclick="show('pantry')">🥫<br>Pantry</button>
 </nav>
 
+<script src="./profiles.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const money = n => '$' + Number(n).toFixed(2);
@@ -237,7 +238,7 @@ products:defaults,plan:null
 };
 
 try{
-const saved=localStorage.getItem('groceryHubV1');
+const saved=GHStorage.get('groceryHubV1');
 if(saved) state={...state,...JSON.parse(saved)};
 }catch(e){console.warn(e)}
 
@@ -255,7 +256,7 @@ const recipes=[
 ];
 
 function save(){
-try{localStorage.setItem('groceryHubV1',JSON.stringify(state))}
+try{GHStorage.set('groceryHubV1',JSON.stringify(state))}
 catch(e){alert('Unable to save on this device. Export a backup.')}
 render();
 }
