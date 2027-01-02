@@ -16,7 +16,7 @@ newMeals: 2
 
 try {
 const saved = JSON.parse(
-localStorage.getItem("groceryHubPreferences")
+GHStorage.get("groceryHubPreferences")
 );
 
 if (saved) Object.assign(preferences, saved);
@@ -25,7 +25,7 @@ console.warn("Could not load preferences.");
 }
 
 function savePreferences() {
-localStorage.setItem(
+GHStorage.set(
 "groceryHubPreferences",
 JSON.stringify(preferences)
 );
@@ -52,7 +52,7 @@ throw new Error("Invalid price database");
 
 priceData = data;
 
-localStorage.setItem(
+GHStorage.set(
 "groceryHubPrices",
 JSON.stringify(data)
 );
@@ -60,7 +60,7 @@ JSON.stringify(data)
 } catch (error) {
 try {
 priceData = JSON.parse(
-localStorage.getItem("groceryHubPrices")
+GHStorage.get("groceryHubPrices")
 );
 } catch {
 priceData = null;
@@ -82,7 +82,7 @@ throw new Error("Unknown ingredient: " + id);
 const saved = priceData?.products?.[id];
 let manual = null;
 try {
-  const all = JSON.parse(localStorage.getItem("groceryHubPriceOverrides") || "{}");
+  const all = JSON.parse(GHStorage.get("groceryHubPriceOverrides") || "{}");
   manual = all[id] || null;
 } catch (error) {
   manual = null;
