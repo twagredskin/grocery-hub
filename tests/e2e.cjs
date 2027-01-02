@@ -3,6 +3,7 @@ const assert=require("node:assert/strict");
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:390,height:844}});
+ page.setDefaultTimeout(12000);
  const errors=[];
  page.on("pageerror",e=>errors.push(e.message));
  page.on("dialog",d=>d.accept());
@@ -16,8 +17,8 @@ const assert=require("node:assert/strict");
  assert.equal(await page.locator("#planResult .meal-card").count(),7);
  await page.getByRole("button",{name:/Discover Meals/i}).click();
  await page.locator("#swipeMealCard").waitFor();
- await page.getByRole("button",{name:/Love/i}).last().click();
- await page.getByRole("button",{name:/Undo/i}).last().click();
+ await page.locator("#discoveryPanel .discover-love").click();
+ await page.locator("#discoveryPanel").getByRole("button",{name:/Undo/i}).click();
  await page.evaluate(()=>show("recipes"));
  await page.locator("#recipeCount").waitFor();
  assert.match(await page.locator("#recipeCount").innerText(),/250 meals found/);
