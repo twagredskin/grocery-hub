@@ -455,6 +455,31 @@
 
     }, { passive: true });
 
+    // Desktop mouse drag: mirror touch swipes without interfering with phone gestures.
+    let mouseStart = null;
+    card.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      mouseStart = event.clientX;
+      card.setPointerCapture(event.pointerId);
+    });
+    card.addEventListener("pointermove", event => {
+      if (mouseStart === null || event.pointerType !== "mouse") return;
+      const dx = event.clientX - mouseStart;
+      card.style.transform = "translateX(" + (dx * .4) + "px) rotate(" + (dx * .025) + "deg)";
+    });
+    card.addEventListener("pointerup", event => {
+      if (mouseStart === null || event.pointerType !== "mouse") return;
+      const dx = event.clientX - mouseStart;
+      mouseStart = null;
+      card.style.transform = "";
+      if (dx > 85) rate("love");
+      else if (dx < -85) rate("dislike");
+    });
+    card.addEventListener("pointercancel", () => {
+      mouseStart = null;
+      card.style.transform = "";
+    });
+
     card.addEventListener("touchcancel", () => {
       card.style.transform = "";
     });
