@@ -51,7 +51,7 @@
     const filename = photoMap[name];
 
     return filename
-      ? "./images/" + filename
+      ? (filename.startsWith("https://") ? filename : "./images/" + filename)
       : null;
   }
 
