@@ -286,6 +286,7 @@ money(result.cheapest)
 return;
 }
 
+result.startDate = $("mealStartDate").value || new Date().toISOString().slice(0,10);
 plan = result;
 savePlan();
 
@@ -449,7 +450,7 @@ ${plan.meals.map((meal, day) => `
 <div class="meal-card">
 
 <small>
-Day ${day + 1}
+Day ${day + 1}${plan.startDate ? " · " + new Date(Date.parse(plan.startDate + "T12:00:00Z") + day * 86400000).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}) : ""}
 ${plan.locked?.[day] ? " · Locked" : ""}
 </small>
 
@@ -905,6 +906,7 @@ $("people").value = plan.people;
 $("days").value = plan.days;
 $("mealBudget").value = plan.budget;
 $("budgetMode").value = plan.mode;
+if (plan.startDate) $("mealStartDate").value = plan.startDate;
 }
 
 describeMode();
