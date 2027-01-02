@@ -106,7 +106,10 @@ min="1" max="14" value="7">
 </div>
 </div>
 
-<label>Grocery budget ($)</label>
+<label>Week starts</label>
+  <input id="mealStartDate" type="date">
+
+  <label>Grocery budget ($)</label>
 <input id="mealBudget" type="number"
 min="1" value="100">
 
