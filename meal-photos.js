@@ -63,7 +63,7 @@
 
     if (!url) return;
 
-    if (container.dataset.photoAttempt === url) {
+    if (container.dataset.photoAttempt === url || container.dataset.photoAttempt === "missing:" + url) {
       return;
     }
 
