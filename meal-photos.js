@@ -78,6 +78,7 @@
 
     image.addEventListener("error", () => {
       image.remove();
+      container.dataset.photoAttempt = "missing:" + url;
     });
 
     image.src = url;
