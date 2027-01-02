@@ -1,5 +1,5 @@
-const CACHE="grocery-hub-v4";
-const STATIC=["./","./index.html","./recipes.js","./recipes-expanded.js","./planner.js","./meal-ui.js","./meal-discovery.js","./meal-photos.js","./app-extras.js","./prices.json","./manifest.webmanifest","./icons/app-icon.svg"];
+const CACHE="grocery-hub-v5";
+const STATIC=["./","./index.html","./profiles.js","./recipes.js","./recipes-expanded.js","./planner.js","./meal-ui.js","./meal-discovery.js","./meal-photos.js","./app-extras.js","./prices.json","./manifest.webmanifest","./icons/app-icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("grocery-hub-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",event=>{
