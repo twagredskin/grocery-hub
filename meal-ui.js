@@ -821,39 +821,45 @@ alert(
 );
 }
 
-// SEARCHABLE MEAL LIBRARY
+// SEARCHABLE MEAL LIBRARY — show the first 24 for a faster phone experience
+let shownRecipes = 24;
+let lastLibraryKey = "";
 
 function renderLibrary() {
+  const query = $("recipeSearch").value;
+  const filter = $("recipeFilter").value;
+  const key = query + "|" + filter;
+  if (key !== lastLibraryKey) {
+    lastLibraryKey = key;
+    shownRecipes = 24;
+  }
 
-const query = $("recipeSearch").value;
-const filter = $("recipeFilter").value;
+  const results = SmartPlanner.searchRecipes(query, filter);
+  $("recipeCount").textContent = results.length + " meals found";
 
-const results =
-SmartPlanner.searchRecipes(query, filter);
+  $("recipeList").innerHTML =
+    results.slice(0, shownRecipes).map(meal => `
+      <div class="meal-card">
+        ${mealCard(meal)}
+        ${SmartPlanner.getRating(meal.id) !== "unrated" ? `
+          <button class="secondary" style="margin-top:8px"
+            onclick="MealUI.clearRating('${meal.id}')">
+            Reset rating
+          </button>` : ""}
+      </div>
+    `).join("") ||
+    "<p>No matching meals found.</p>";
 
-$("recipeCount").textContent =
-results.length + " meals found";
+  if (shownRecipes < results.length) {
+    $("recipeList").insertAdjacentHTML("beforeend",
+      '<button class="secondary" style="width:100%;margin-top:12px" onclick="MealUI.moreRecipes()">Show more meals (' +
+      Math.min(results.length - shownRecipes, 24) + ' more)</button>');
+  }
+}
 
-$("recipeList").innerHTML =
-results.map(meal => `
-<div class="meal-card">
-
-${mealCard(meal)}
-
-${SmartPlanner.getRating(meal.id)
-!== "unrated" ? `
-<button class="secondary"
-style="margin-top:8px"
-onclick="MealUI.clearRating(
-'${meal.id}'
-)">
-Reset rating
-</button>
-` : ""}
-
-</div>
-`).join("") ||
-"<p>No matching meals found.</p>";
+function moreRecipes() {
+  shownRecipes += 24;
+  renderLibrary();
 }
 
 function clearRating(id) {
