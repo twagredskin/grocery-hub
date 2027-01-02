@@ -2,10 +2,10 @@
 (() => {
 
   const photoMap = {
-    "Garlic Butter Steak Bites": "steak-bites.jpg",
-    "Homemade Smash Burgers": "smash-burgers.jpg",
-    "Chicken Alfredo": "chicken-alfredo.jpg",
-    "Honey Garlic Chicken": "honey-garlic-chicken.jpg"
+    "Garlic Butter Steak Bites": "https://images.unsplash.com/photo-1786035925033-2f401c860177?auto=format&fit=crop&w=850&q=75",
+    "Homemade Smash Burgers": "https://images.unsplash.com/photo-1518304256228-bb65fd3df672?auto=format&fit=crop&w=850&q=75",
+    "Chicken Alfredo": "https://images.unsplash.com/photo-1748012199673-d990c72aaa57?auto=format&fit=crop&w=850&q=75",
+    "Honey Garlic Chicken": "https://images.unsplash.com/photo-1705596704813-b39b95549cd2?auto=format&fit=crop&w=850&q=75"
   };
 
   const styles = document.createElement("style");
@@ -72,7 +72,8 @@
     const image = document.createElement("img");
 
     image.className = "meal-food-photo";
-    image.alt = name;
+    image.alt = "Representative meal photo: " + name;
+    image.title = "Representative food photography; actual recipe may look different.";
     image.loading = discovery ? "eager" : "lazy";
     image.decoding = "async";
 
