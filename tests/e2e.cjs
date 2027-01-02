@@ -6,7 +6,7 @@ const assert=require("node:assert/strict");
  page.setDefaultTimeout(12000);
  const errors=[];
  page.on("pageerror",e=>errors.push(e.message));
- page.on("dialog",d=>d.accept());
+ page.on("dialog",d=>d.type()==="prompt"?d.accept("Dad"):d.accept());
  await page.goto("http://127.0.0.1:8765/",{waitUntil:"networkidle"});
  await page.getByRole("button",{name:/Meals/i}).last().click();
  await page.locator("#mealBudget").fill("100");
@@ -42,7 +42,6 @@ const assert=require("node:assert/strict");
  // Each browser-local profile has separate app data.
  await page.evaluate(()=>show("home"));
  const initial=await page.evaluate(()=>JSON.stringify(state.smartPlan));
- page.once("dialog",dialog=>dialog.accept("Dad"));
  await page.locator("#gh-profile-add").click();
  await page.waitForLoadState("load");
  await page.locator("#gh-profile-select").waitFor();
