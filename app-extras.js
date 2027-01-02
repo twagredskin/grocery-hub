@@ -169,7 +169,7 @@ function setupPantry(){
   };
 }
 function init(){
-  if(!window.SmartPlanner||!window.MealUI||typeof ingredientCatalog==="undefined"||typeof mealDatabase==="undefined")return;
+  if(typeof SmartPlanner==="undefined"||!window.MealUI||typeof ingredientCatalog==="undefined"||typeof mealDatabase==="undefined")return;
   addStyles();loadCustom();setupRecipes();setupPrices();setupShopping();setupPantry();setupBackups();
   MealUI.renderLibrary();
   if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("Offline support",e)});
