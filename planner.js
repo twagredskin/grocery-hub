@@ -79,7 +79,18 @@ if (!base) {
 throw new Error("Unknown ingredient: " + id);
 }
 
-const updated = priceData?.products?.[id];
+const saved = priceData?.products?.[id];
+let manual = null;
+try {
+  const all = JSON.parse(localStorage.getItem("groceryHubPriceOverrides") || "{}");
+  manual = all[id] || null;
+} catch (error) {
+  manual = null;
+}
+const updated = {
+  ...(saved || {}),
+  ...(manual || {})
+};
 
 return {
 id,
