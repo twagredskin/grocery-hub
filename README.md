@@ -21,7 +21,7 @@ https://twagredskin.github.io/grocery-hub/
 ## Important limitations
 - **Prices are estimates.** The saved Meijer prices are not verified Goshen checkout prices. There is no authorized automatic store-specific price sync; the user can update or import prices.
 - **Nutrition and allergen checks are not validated.** The preferences screen excludes selected catalog ingredients, but does not account for cross-contact, hidden ingredients or substitutions. Do not use as a medical allergy checker.
-- **Food photography:** the photo loader currently expects four optional photos in `images/`; those files are not in the repository, so illustrated placeholders appear.
+- **Food photography:** four specifically matched meals now use free-to-use representative photos from Unsplash. The remaining meals use food illustrations. These online photos will not appear when offline.
 - **Data is device-local:** localStorage is not automatically synced between phones/laptops. Backup and restore are available under Settings. Do not commit personal backups into this public repository.
 - **Shared accounts, real-time coupon clipping, store checkout, automatic monthly price updates, and URL-based recipe import** need integration/permissions or additional development.
 - **Custom recipes:** use the existing ingredient catalog and its units; new unique ingredients require catalog development.
@@ -36,7 +36,7 @@ https://twagredskin.github.io/grocery-hub/
 - `prices.json`: base estimate snapshot; don't relabel unverified prices as verified.
 - `manifest.webmanifest`, `sw.js`: home screen/offline support.
 
-Run tests with `node tests/smoke.cjs` or view the latest GitHub Actions workflow results.
+Run unit/regression tests with `node tests/smoke.cjs`. A separate GitHub Actions browser workflow uses Chromium/Playwright to test the main user journey. See Actions for the latest results.
 
 ## Backup privacy
 Settings → Download full backup. The downloaded JSON includes local grocery and purchase history. Keep it private. Restore from Settings on another device to move data manually.
