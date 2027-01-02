@@ -1,15 +1,17 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const files = ["recipes.js","recipes-expanded.js","planner.js","meal-ui.js","meal-discovery.js","meal-photos.js","app-extras.js","sw.js"];
+const files = ["profiles.js","recipes.js","recipes-expanded.js","planner.js","meal-ui.js","meal-discovery.js","meal-photos.js","app-extras.js","sw.js"];
 for (const name of files) new vm.Script(fs.readFileSync(name,"utf8"),{filename:name});
 const index = fs.readFileSync("index.html","utf8");
 assert(index.includes('src="./app-extras.js"'));
 assert(index.includes('rel="manifest"'));
+assert(index.includes('src="./profiles.js"'));
 const store = {};
 const storage = {getItem: k => store[k] ?? null, setItem:(k,v) => {store[k]=String(v)}};
 const ctx = {
   localStorage:storage,
+  GHStorage:{get:k=>storage.getItem(k),set:(k,v)=>storage.setItem(k,v),remove:k=>delete store[k]},
   console,
   fetch:async()=>({ok:true,json:async()=>({products:{}})}),
   Math,
