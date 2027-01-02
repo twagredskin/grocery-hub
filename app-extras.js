@@ -3,8 +3,8 @@
 "use strict";
 var key="groceryHubPriceOverrides", customKey="groceryHubCustomRecipes";
 function by(id){return document.getElementById(id)}
-function get(k,def){try {return JSON.parse(localStorage.getItem(k))||def}catch(e){return def}}
-function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function get(k,def){try {return JSON.parse(GHStorage.get(k))||def}catch(e){return def}}
+function put(k,v){GHStorage.set(k,JSON.stringify(v))}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function download(name,text,type){
   var b=new Blob([text],{type:type||"application/json"}),url=URL.createObjectURL(b),a=document.createElement("a");
