@@ -21,6 +21,7 @@ const assert=require("node:assert/strict");
  await page.evaluate(()=>show("recipes"));
  await page.locator("#recipeCount").waitFor();
  assert.match(await page.locator("#recipeCount").innerText(),/250 meals found/);
+ await page.locator("#gh-recipe-name").evaluate(el=>{el.closest("details").open=true});
  await page.locator("#gh-recipe-name").fill("E2E Test Pasta");
  await page.locator("#gh-recipe-quantity").fill("8");
  await page.locator("#gh-recipe-add").click();
