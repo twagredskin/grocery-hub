@@ -21,14 +21,14 @@ https://twagredskin.github.io/grocery-hub/
 ## Important limitations
 - **Prices are estimates.** The saved Meijer prices are not verified Goshen checkout prices. There is no authorized automatic store-specific price sync; the user can update or import prices.
 - **Nutrition and allergen checks are not validated.** The preferences screen excludes selected catalog ingredients, but does not account for cross-contact, hidden ingredients or substitutions. Do not use as a medical allergy checker.
-- **Food photography:** four specifically matched meals now use free-to-use representative photos from Unsplash. The remaining meals use food illustrations. These online photos will not appear when offline.
-- **Data is device-local:** localStorage is not automatically synced between phones/laptops. Backup and restore are available under Settings. Do not commit personal backups into this public repository.
-- **Shared accounts, real-time coupon clipping, store checkout, automatic monthly price updates, and URL-based recipe import** need integration/permissions or additional development.
+- **Food photography:** all recipes receive a small representative meal photo. The app matches photos from TheMealDB's public recipe-photo API (with source attribution) and uses four existing Unsplash photos as fallback. Photo content may differ from a recipe's actual dish; images require internet and are not included in offline cache.
+- **Data is browser-local:** Dad and Brother can open the same website on their own devices and keep separate data automatically. On one shared browser, use the profile selector to keep named users' groceries, favorites, plans, budgets and prices separate. Profiles are NOT accounts, have no passwords, and do not sync automatically between devices. Backup and restore are available under Settings. Do not commit personal backups into this public repository.
+- **Cloud user accounts/sync, real-time coupon clipping, store checkout, automatic monthly price updates, and URL-based recipe import** need integration/permissions or additional development.
 - **Custom recipes:** use the existing ingredient catalog and its units; new unique ingredients require catalog development.
 - Recipes are planning ideas, not professionally tested culinary instructions. Check food safety temperatures, ingredient labels and cooking completeness.
 
 ## Maintain
-- `index.html`: existing site shell and old modules.
+- `index.html`, `profiles.js`: app shell and local data-profile switching.
 - `recipes.js`, `recipes-expanded.js`: ingredient catalog and 250 recipe entries.
 - `planner.js`: planning engine with price overrides.
 - `meal-ui.js`, `meal-discovery.js`, `meal-photos.js`: screens and discovery.
@@ -40,3 +40,7 @@ Run unit/regression tests with `node tests/smoke.cjs`. A separate GitHub Actions
 
 ## Backup privacy
 Settings → Download full backup. The downloaded JSON includes local grocery and purchase history. Keep it private. Restore from Settings on another device to move data manually.
+
+## Image attribution
+
+Photo matches and thumbnails are provided by [TheMealDB](https://www.themealdb.com/) (public API) and selected representative photos from [Unsplash](https://unsplash.com/). They illustrate food categories; they are not guarantees of exact recipe appearance. TheMealDB usage is subject to its [terms](https://www.themealdb.com/terms_of_use.php).
