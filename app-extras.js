@@ -168,9 +168,41 @@ function setupPantry(){
     save();show("grocery");
   };
 }
+
+function setupInsights(){
+  var budgetBox=addBox("budget","<h3>Last 6 months of grocery spending</h3><p class='gh-small'>Based only on receipts you've recorded.</p><div id='gh-spend-chart'></div>");
+  var home=document.querySelector("#home");
+  if(home){
+    var summary=document.createElement("div");summary.className="gh-toolbox";summary.id="gh-home-summary";
+    summary.innerHTML="<h3>Your current dinner plan</h3><div id='gh-home-dinners'></div>";
+    home.appendChild(summary);
+  }
+  function refresh(){
+    var chart=by("gh-spend-chart"),today=new Date(),max=Math.max(1,Number(state.budget)||0),rows=[];
+    for(var back=5;back>=0;back--){
+      var d=new Date(today.getFullYear(),today.getMonth()-back,1);
+      var total=(state.receipts||[]).reduce(function(sum,r){var dt=new Date(r.date);return dt.getMonth()===d.getMonth()&&dt.getFullYear()===d.getFullYear()?sum+Number(r.total||0):sum},0);
+      rows.push({month:d.toLocaleDateString(undefined,{month:"short",year:"2-digit"}),amount:total});max=Math.max(max,total);
+    }
+    if(chart)chart.innerHTML=rows.map(function(r){
+      return "<div class='gh-line'><span style='min-width:55px'>"+esc(r.month)+"</span><div style='flex:1;background:#e5eee7;border-radius:6px;height:18px'><div style='background:#36865b;height:100%;border-radius:6px;width:"+Math.min(100,r.amount/max*100)+"%'></div></div><strong style='min-width:70px;text-align:right'>$"+r.amount.toFixed(2)+"</strong></div>";
+    }).join("");
+    var target=by("gh-home-dinners"),p=state.smartPlan;
+    if(target)target.innerHTML=p?.success?
+      "<p><strong>"+p.days+" dinners · "+p.people+" people · $"+Number(p.cost).toFixed(2)+" estimated</strong></p>"+
+      "<p>"+p.meals.slice(0,3).map(function(m,i){return (i+1)+". "+esc(m.name)}).join("<br>")+(p.meals.length>3?"<br>...and "+(p.meals.length-3)+" more dinners":"")+"</p>"+
+      "<button class='secondary' id='gh-home-open'>View meal plan</button>":
+      "<p class='gh-small'>No plan yet. Create one in Meal Planner to see it here.</p>";
+    var btn=by("gh-home-open");if(btn)btn.onclick=function(){show("planner")};
+  }
+  var original=render;
+  render=function(){original();refresh()};
+  refresh();
+}
+
 function init(){
   if(typeof SmartPlanner==="undefined"||!window.MealUI||typeof ingredientCatalog==="undefined"||typeof mealDatabase==="undefined")return;
-  addStyles();loadCustom();setupRecipes();setupPrices();setupShopping();setupPantry();setupBackups();
+  addStyles();loadCustom();setupRecipes();setupPrices();setupShopping();setupPantry();setupBackups();setupInsights();
   MealUI.renderLibrary();
   if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("Offline support",e)});
 }
