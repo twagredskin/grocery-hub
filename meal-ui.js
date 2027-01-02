@@ -916,6 +916,7 @@ $("budgetMode").value = plan.mode;
 if (plan.startDate) $("mealStartDate").value = plan.startDate;
 }
 
+if (!$("mealStartDate").value) $("mealStartDate").value = localDateString();
 describeMode();
 refreshPrices();
 renderPlan();
